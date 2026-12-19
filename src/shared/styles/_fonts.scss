@@ -1,0 +1,43 @@
+@use './mixins' as *;
+
+/* =============== Ubuntu =============== */
+@include font-face('Ubuntu', 'Ubuntu-Light', 300, normal);
+@include font-face('Ubuntu', 'Ubuntu-LightItalic', 300, italic);
+@include font-face('Ubuntu', 'Ubuntu-Regular', normal, normal);
+@include font-face('Ubuntu', 'Ubuntu-Italic', normal, italic);
+@include font-face('Ubuntu', 'Ubuntu-Medium', 500, normal);
+@include font-face('Ubuntu', 'Ubuntu-MediumItalic', 500, italic);
+@include font-face('Ubuntu', 'Ubuntu-Bold', bold, normal);
+@include font-face('Ubuntu', 'Ubuntu-BoldItalic', bold, italic);
+
+/* =============== Rubik =============== */
+@include font-face('Rubik', 'Rubik-Light', 300, normal);
+@include font-face('Rubik', 'Rubik-LightItalic', 300, italic);
+@include font-face('Rubik', 'Rubik-Regular', normal, normal);
+@include font-face('Rubik', 'Rubik-Italic', normal, italic);
+@include font-face('Rubik', 'Rubik-Medium', 500, normal);
+@include font-face('Rubik', 'Rubik-MediumItalic', 500, italic);
+@include font-face('Rubik', 'Rubik-SemiBold', 600, normal);
+@include font-face('Rubik', 'Rubik-SemiBoldItalic', 600, italic);
+@include font-face('Rubik', 'Rubik-Bold', bold, normal);
+@include font-face('Rubik', 'Rubik-BoldItalic', bold, italic);
+@include font-face('Rubik', 'Rubik-ExtraBold', 800, normal);
+@include font-face('Rubik', 'Rubik-ExtraBoldItalic', 800, italic);
+@include font-face('Rubik', 'Rubik-Black', 900, normal);
+@include font-face('Rubik', 'Rubik-BlackItalic', 900, italic);
+
+/* =============== NunitoSans =============== */
+@include font-face('NunitoSans', 'NunitoSans-ExtraLight', 200, normal);
+@include font-face('NunitoSans', 'NunitoSans-ExtraLightItalic', 200, italic);
+@include font-face('NunitoSans', 'NunitoSans-Light', 300, normal);
+@include font-face('NunitoSans', 'NunitoSans-LightItalic', 300, italic);
+@include font-face('NunitoSans', 'NunitoSans-Regular', normal, normal);
+@include font-face('NunitoSans', 'NunitoSans-Italic', normal, italic);
+@include font-face('NunitoSans', 'NunitoSans-SemiBold', 600, normal);
+@include font-face('NunitoSans', 'NunitoSans-SemiBoldItalic', 600, italic);
+@include font-face('NunitoSans', 'NunitoSans-Bold', bold, normal);
+@include font-face('NunitoSans', 'NunitoSans-BoldItalic', bold, italic);
+@include font-face('NunitoSans', 'NunitoSans-ExtraBold', 800, normal);
+@include font-face('NunitoSans', 'NunitoSans-ExtraBoldItalic', 800, italic);
+@include font-face('NunitoSans', 'NunitoSans-Black', 900, normal);
+@include font-face('NunitoSans', 'NunitoSans-BlackItalic', 900, italic);

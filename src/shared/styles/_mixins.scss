@@ -1,0 +1,24 @@
+/*
+  Миксин для компактной записи подключения шрифтов в формате ttf
+  * @param {string} font-family - семейство шрифтов
+  * @param {string} file-name - название файла шрифта
+  * @param {100-900} weight - жирность
+  * @param {normal/italic/oblique} style - начертание
+  * @param {auto/block/swap/fallback/optional} display - поведение шрифта при загрузке
+*/
+@mixin font-face(
+  $font-family,
+  $file-name,
+  $weight: normal,
+  $style: normal,
+  $display: swap
+) {
+  @font-face {
+    font-family: $font-family;
+    src: url('../assets/fonts/#{$font-family}/#{$file-name}.ttf')
+      format('truetype');
+    font-weight: $weight;
+    font-style: $style;
+    font-display: $display;
+  }
+}
