@@ -1,11 +1,12 @@
 // =============== Цвета ===============
+$color-bg: #f5f4ff;
 $color-primary: #b4387a;
 $color-secondary: #eb801d;
 
 // Кнопки
 $color-button: #003cff;
 $color-button-hover: #7796c0;
-$color-button-disabled: $button-hover;
+$color-button-disabled: $color-button-hover;
 
 // Формы и попапы
 $required: #ff0000;

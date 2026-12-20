@@ -1,0 +1,97 @@
+@use '@/shared/styles/variables' as *;
+@use '@/shared/styles/mixins' as *;
+
+.footer {
+  width: 100%;
+  padding: 96px 214px 92px;
+  background:
+    linear-gradient(0deg, rgba(178, 178, 178, 0.2), rgba(178, 178, 178, 0.2)),
+    #f4f4f4;
+
+  @include media-tablet {
+    padding: 48px 107px 46px;
+  }
+
+  @include media-mobile {
+    padding: 48px 20px 46px;
+  }
+
+  &__wrapper {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 32px;
+
+    @include media-tablet {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  &__logo {
+    width: 158px;
+    height: 50px;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 32px;
+    margin-bottom: 28px;
+  }
+
+  &__link {
+    color: $text-black;
+    font-size: $fs-m;
+    font-weight: 500;
+    line-height: 147%;
+    letter-spacing: 0.02em;
+
+    &:hover {
+      color: $text-link-hover;
+    }
+  }
+
+  &__line {
+    margin-bottom: 32px;
+    border: none;
+    border-top: 2px solid rgba(255, 255, 255, 0.81);
+  }
+
+  &__disclaimer {
+    color: $neutral-700;
+    font-size: $fs-m;
+    font-weight: 500;
+    line-height: 147%;
+    letter-spacing: 0.02em;
+  }
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__number {
+    color: $text-black;
+    font-size: $fs-xxl;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 147%;
+    letter-spacing: 0;
+  }
+
+  &__email {
+    color: $neutral-700;
+    font-size: $fs-m;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 147%;
+    letter-spacing: 0.02em;
+  }
+}

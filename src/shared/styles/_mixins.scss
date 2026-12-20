@@ -1,3 +1,5 @@
+@use './variables' as *;
+
 /*
   Миксин для компактной записи подключения шрифтов в формате ttf
   * @param {string} font-family - семейство шрифтов
@@ -20,5 +22,34 @@
     font-weight: $weight;
     font-style: $style;
     font-display: $display;
+  }
+}
+
+/*
+  Миксин для применения стилей на экранах шириной ДО breakpoint включительно
+  * @param {number} breakpoint - брейкпоинт в px
+*/
+@mixin media-down($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+/* Миксины медиа-запросов адаптивности под устройства */
+@mixin media-desktop {
+  @include media-down($bp-desktop) {
+    @content;
+  }
+}
+
+@mixin media-tablet {
+  @include media-down($bp-tablet) {
+    @content;
+  }
+}
+
+@mixin media-mobile {
+  @include media-down($bp-mobile) {
+    @content;
   }
 }
