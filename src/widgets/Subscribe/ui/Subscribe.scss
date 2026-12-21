@@ -1,0 +1,135 @@
+@use '@/shared/styles/variables' as *;
+@use '@/shared/styles/mixins' as *;
+
+.subscribe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 98.16px;
+  text-align: center;
+
+  &__eyebrow {
+    color: $color-secondary;
+    font-weight: 700;
+    font-size: $fs-xl;
+    line-height: 147.4%;
+    letter-spacing: 0.02em;
+
+    @include media-tablet {
+      font-size: $fs-l;
+    }
+
+    @include media-mobile {
+      font-size: $fs-m;
+    }
+  }
+
+  &__title {
+    margin-top: 30px;
+    color: $neutral-850;
+    font-weight: 700;
+    font-size: $fs-xxl;
+    line-height: 120%;
+    letter-spacing: 0.02em;
+
+    @include media-tablet {
+      font-size: $fs-xl;
+    }
+
+    @include media-mobile {
+      font-size: $fs-l;
+    }
+  }
+
+  &__subtitle {
+    margin-top: 26.82px;
+    color: $neutral-850;
+    font-weight: 500;
+    font-size: $fs-xxl;
+    line-height: 147.4%;
+    letter-spacing: 0.02em;
+
+    @include media-tablet {
+      font-size: $fs-xl;
+    }
+
+    @include media-mobile {
+      font-size: $fs-l;
+    }
+  }
+
+  &__form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 524.8px;
+    margin-top: 62px;
+    padding: 22.46px 32.3px;
+    border-radius: 20px;
+    background: $text-white;
+    box-shadow: 0 10px 20px rgba(54, 58, 120, 0.1);
+
+    @include media-tablet {
+      padding: 11.23px 16.15px;
+    }
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__email-icon {
+    width: 27.89px;
+    height: 37.43px;
+    flex-shrink: 0;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    background: transparent;
+    font-family: 'NunitoSans', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: $fs-l;
+    line-height: 147.4%;
+    letter-spacing: 0.02em;
+
+    &::placeholder {
+      color: $neutral-100;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-button;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  &__btn {
+    @include media-tablet {
+      padding: 2px 30.5px 2px 14.13px;
+      gap: 3px;
+      font-size: $fs-s;
+    }
+  }
+
+  &__send-icon {
+    display: block;
+    width: 100%;
+    max-width: 26px;
+    height: auto;
+  }
+}

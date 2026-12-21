@@ -1,0 +1,188 @@
+@use '@/shared/styles/variables' as *;
+@use '@/shared/styles/mixins' as *;
+
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 131px;
+
+  @include media-tablet {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 61px;
+  }
+
+  &__title {
+    max-width: 622px;
+    color: $neutral-850;
+    font-weight: 700;
+    font-size: $fs-4xl;
+    line-height: 50px;
+    letter-spacing: 0;
+
+    @include media-tablet {
+      font-size: $fs-xxxl;
+    }
+
+    @include media-mobile {
+      font-size: $fs-xxl;
+      max-width: none;
+    }
+  }
+
+  &__button {
+    margin-top: 36px;
+
+    @include media-mobile {
+      margin-top: 24px;
+      width: 100%;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    @include media-mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card-img {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+  }
+}
+
+.features-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 112.22px 0 48.29px;
+
+  @include media-tablet {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__title {
+    color: $neutral-975;
+    font-family: 'Rubik', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: $fs-xxxl;
+    line-height: 50px;
+    letter-spacing: 0;
+
+    @include media-tablet {
+      font-size: $fs-xxl;
+    }
+
+    @include media-mobile {
+      font-size: $fs-xl;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    max-width: 508px;
+    height: auto;
+  }
+
+  &__description {
+    margin-top: 20px;
+    color: $neutral-400;
+    font-family: 'Rubik', system-ui, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: $fs-m;
+    line-height: 30px;
+    letter-spacing: 0;
+
+    @include media-mobile {
+      font-size: $fs-s;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 25px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: $neutral-400;
+    font-family: 'Rubik', system-ui, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: $fs-s;
+    line-height: 30px;
+    letter-spacing: 0;
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: url('@/shared/assets/icons/bxs-check-circle.svg') center /
+        contain no-repeat;
+    }
+  }
+}
+
+.worldwide-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  padding-top: 48px;
+
+  &__title {
+    color: $neutral-900;
+    text-align: center;
+    font-weight: 500;
+    font-size: $fs-xxl;
+    line-height: 50px;
+    letter-spacing: 0;
+
+    @include media-tablet {
+      font-size: $fs-xl;
+    }
+
+    @include media-mobile {
+      font-size: $fs-l;
+    }
+  }
+
+  &__description {
+    margin-top: 8px;
+    color: $neutral-850;
+    text-align: center;
+    font-weight: 500;
+    font-size: $fs-m;
+    line-height: 50px;
+    letter-spacing: 0;
+
+    @include media-mobile {
+      font-size: $fs-s;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    max-width: 1060px;
+    height: auto;
+  }
+}

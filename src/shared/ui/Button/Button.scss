@@ -1,0 +1,75 @@
+@use '@/shared/styles/variables' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+  white-space: nowrap;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+  }
+
+  /* ========= Варианты ========= */
+  &--primary {
+    background: $color-button;
+    color: $text-button;
+    font-size: $fs-m;
+    font-weight: 700;
+    line-height: 112%;
+    letter-spacing: 0.02em;
+
+    &:hover:not(:disabled) {
+      background: $color-button-hover;
+    }
+  }
+
+  &--subscribe {
+    background: #686df1;
+    color: $text-white;
+    font-size: $fs-m;
+    font-weight: 700;
+    line-height: 127%;
+    letter-spacing: 0;
+
+    &:hover:not(:disabled) {
+      background: #797aa1;
+    }
+  }
+
+  /* ========= Размеры ========= */
+  &--sm {
+    padding: 4px 30.5px 4px 14.13px;
+    border-radius: $radius-xxl;
+  }
+
+  &--md {
+    padding: 16px;
+    border-radius: $radius-xl;
+  }
+
+  &--pill {
+    padding: 20px;
+    border-radius: $radius-pill;
+  }
+
+  /* ========= Модификаторы ========= */
+  &--full-width {
+    width: 100%;
+  }
+}

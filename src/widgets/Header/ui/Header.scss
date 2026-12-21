@@ -1,0 +1,49 @@
+@use '@/shared/styles/variables' as *;
+@use '@/shared/styles/mixins' as *;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 7px 0;
+
+  @include media-desktop {
+    padding: 10px 30px;
+  }
+
+  @include media-tablet {
+    padding: 20px 50px;
+  }
+
+  @include media-mobile {
+    padding: 20px 25px;
+  }
+
+  &__logo {
+    color: $color-primary;
+    font-size: $fs-xl;
+    font-weight: 700;
+    line-height: 112%;
+    letter-spacing: 0.02em;
+
+    @include media-tablet {
+      font-size: $fs-xxl;
+    }
+  }
+
+  /* С разрешения планшета исчезает кнопка и появляется бургер-меню */
+  &__cta {
+    @include media-tablet {
+      display: none;
+    }
+  }
+
+  &__burger {
+    display: none;
+
+    @include media-tablet {
+      display: inline-flex;
+    }
+  }
+}
