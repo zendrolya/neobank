@@ -40,10 +40,8 @@
   }
 
   &--subscribe {
-    background: $color-button;
-    color: #686df1;
-    border-radius: $radius-xxl;
-    padding: 5px 14px;
+    background: #686df1;
+    color: $text-white;
     font-size: $fs-m;
     font-weight: 700;
     line-height: 127%;
@@ -55,10 +53,16 @@
   }
 
   /* ========= Размеры ========= */
+  &--sm {
+    padding: 4px 30.5px 4px 14.13px;
+    border-radius: $radius-xxl;
+  }
+
   &--md {
     padding: 16px;
     border-radius: $radius-xl;
   }
+
   &--pill {
     padding: 20px;
     border-radius: $radius-pill;

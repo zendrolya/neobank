@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import './Button.scss';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'navigation';
+export type ButtonVariant = 'primary' | 'subscribe' | 'navigation';
 export type ButtonSize = 'none' | 'sm' | 'md' | 'lg' | 'pill';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

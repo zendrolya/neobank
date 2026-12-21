@@ -17,6 +17,7 @@ body {
   min-height: 100%;
   font-family: 'Ubuntu', system-ui, sans-serif;
   font-size: $fs-m;
+  background-color: $color-bg;
 }
 
 a {
@@ -34,6 +35,10 @@ button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+input {
+  border: none;
 }
 
 ul,

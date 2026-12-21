@@ -8,9 +8,7 @@ export function MainLayout() {
     <div className="main-layout">
       <div className="main-layout__wrapper">
         <Header />
-        <main className="main-layout__content" id="main">
-          <Outlet />
-        </main>
+        <Outlet />
       </div>
       <Footer />
     </div>
