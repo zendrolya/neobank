@@ -132,4 +132,9 @@
     max-width: 26px;
     height: auto;
   }
+
+  &__error {
+    padding-top: 20px;
+    color: $error;
+  }
 }

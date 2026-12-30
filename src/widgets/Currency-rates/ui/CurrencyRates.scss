@@ -1,12 +1,21 @@
 @use '@/shared/styles/variables' as *;
 @use '@/shared/styles/mixins' as *;
 
+@keyframes currency-skeleton {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
 .currency {
   display: flex;
   flex-direction: column;
   gap: 24px;
   padding: 32px;
-  border-radius: 28px;
+  border-radius: $radius-xxxl;
   background:
     linear-gradient(
       358.2deg,
@@ -14,20 +23,19 @@
       rgba(178, 178, 178, 0) 67.93%
     ),
     rgba(244, 244, 244, 0.9);
-  mix-blend-mode: normal;
   box-shadow:
     0px 0px 4px rgba(0, 0, 0, 0.08),
     0px 2px 4px rgba(187, 187, 187, 0.2);
 
   @include media-mobile {
-    padding: 24px 16px;
-    gap: 16px;
+    gap: 10px;
+    padding: 22px;
   }
 
   &__header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: start;
     gap: 20px;
 
     @include media-tablet {
@@ -73,14 +81,10 @@
     }
   }
 
-  &__content {
-    width: 90%;
-  }
-
   &__subtitle {
     color: $text-black;
     font-weight: 500;
-    font-size: 20px;
+    font-size: $fs-l;
     line-height: 50px;
     letter-spacing: 0;
   }
@@ -90,14 +94,14 @@
     grid-template-columns: repeat(3, max-content);
     gap: 32px;
     padding-top: 32px;
-    padding-bottom: 51px;
+    padding-bottom: 27px;
     list-style: none;
 
-    @media (max-width: 768px) {
+    @include media-tablet {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    @media (max-width: 480px) {
+    @include media-mobile {
       grid-template-columns: 1fr;
     }
   }
@@ -111,43 +115,43 @@
     font-size: $fs-l;
     line-height: 112%;
     letter-spacing: 0.02em;
-    mix-blend-mode: normal;
-
-    @include media-mobile {
-      font-size: $fs-m;
-    }
   }
 
   &__value {
     color: $text-black;
   }
 
-  &__error {
-    grid-column: 1 / -1;
-    padding: 10px 20px;
+  &__error,
+  &__notice {
+    padding-top: 20px;
     font-size: $fs-s;
     font-weight: 700;
+  }
+
+  &__error {
     color: $error;
+  }
+
+  &__notice {
+    color: $text-black;
   }
 
   &__icon-wrapper {
     display: flex;
-    align-items: center;
     justify-content: center;
-    width: 120px;
-    height: 112.76px;
+    align-items: center;
+    height: 100%;
   }
 
   &__icon {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    max-width: 120px;
+    height: auto;
   }
 
   &__link {
     display: block;
-    align-self: start;
     color: $text-white;
     font-weight: 700;
     font-size: $fs-l;
@@ -155,8 +159,38 @@
     letter-spacing: 0.02em;
 
     &:focus-visible {
-      outline: 2px solid #000;
+      outline: 2px solid $text-black;
       outline-offset: 2px;
+    }
+  }
+
+  &__item--skeleton {
+    pointer-events: none;
+  }
+
+  &__skeleton {
+    display: inline-block;
+    height: 1em;
+    border-radius: 4px;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.06) 25%,
+      rgba(0, 0, 0, 0.12) 37%,
+      rgba(0, 0, 0, 0.06) 63%
+    );
+    background-size: 400% 100%;
+    animation: currency-skeleton 1.4s ease infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+
+    &--code {
+      width: 3.5em;
+    }
+
+    &--value {
+      width: 4.5em;
     }
   }
 }

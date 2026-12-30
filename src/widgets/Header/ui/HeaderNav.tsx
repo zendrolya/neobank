@@ -4,7 +4,7 @@ import './HeaderNav.scss';
 
 export function HeaderNav() {
   return (
-    <nav className="header-nav" aria-label="Основная навигация">
+    <nav className="header-nav" aria-label="Навигация в шапке">
       <ul className="header-nav__list">
         {headerLinks.map(({ to, label }) => (
           <li key={label} className="header-nav__item">

@@ -1,4 +1,7 @@
 import { Button } from '@/shared/ui/Button';
+import { CurrencyRates } from '@/widgets/currency-rates';
+import { News } from '@/widgets/news';
+import { Subscribe } from '@/widgets/subscribe';
 import cardImage1 from '@/shared/assets/images/cardImage/cardImage1.svg';
 import cardImage2 from '@/shared/assets/images/cardImage/cardImage2.svg';
 import cardImage3 from '@/shared/assets/images/cardImage/cardImage3.svg';
@@ -6,9 +9,6 @@ import cardImage4 from '@/shared/assets/images/cardImage/cardImage4.svg';
 import featuresIllustration from './assets/images/illustration.svg';
 import hugeGlobal from './assets/images/huge-global.svg';
 import './HomePage.scss';
-import { CurrencyRates } from '@/widgets/Currency-rates/ui/CurrencyRates';
-import { News } from '@/widgets/News/ui/News';
-import { Subscribe } from '@/widgets/Subscribe/ui/Subscribe';
 
 export default function HomePage() {
   return (
@@ -27,26 +27,30 @@ export default function HomePage() {
           <img
             src={cardImage1}
             className="hero-section__card-img"
-            draggable={false}
+            aria-hidden="true"
             alt="Image of the first version of the card"
+            draggable={false}
           />
           <img
             src={cardImage2}
             className="hero-section__card-img"
-            draggable={false}
+            aria-hidden="true"
             alt="Image of the second version of the card"
+            draggable={false}
           />
           <img
             src={cardImage3}
             className="hero-section__card-img"
-            draggable={false}
+            aria-hidden="true"
             alt="Image of the third version of the card"
+            draggable={false}
           />
           <img
             src={cardImage4}
             className="hero-section__card-img"
-            draggable={false}
+            aria-hidden="true"
             alt="Image of the fourth version of the card"
+            draggable={false}
           />
         </div>
       </section>

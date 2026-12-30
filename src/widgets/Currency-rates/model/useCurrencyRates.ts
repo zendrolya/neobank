@@ -1,70 +1,120 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { fetchLatestRates, type LatestRatesResponse } from '../api/currencyApi';
+import { useEffect, useState } from 'react';
+import { fetchLatestRates } from '../api/currencyApi';
 
-const TARGET_CURRENCIES = ['USD', 'CNY', 'CHF', 'EUR', 'JPY', 'TRY'] as const;
+export const DEFAULT_CURRENCIES = [
+  'USD',
+  'CNY',
+  'CHF',
+  'EUR',
+  'JPY',
+  'TRY',
+] as const;
+const BASE_CURRENCY = 'RUB';
 const UPDATE_INTERVAL = 15 * 60 * 1000; // 15 минут
 
 export interface CurrencyRate {
   code: string;
-  rate: number;
+  rate: number; // рублей за 1 ед. валюты
 }
 
-interface UseCurrencyRatesResult {
+export interface CurrencyRatesState {
   rates: CurrencyRate[];
-  updatedAt: string | null;
+  rateDate: string | null;
   isLoading: boolean;
-  error: string | null;
+  hasError: boolean;
+  missingCodes: string[];
 }
 
-export function useCurrencyRates(): UseCurrencyRatesResult {
-  const [rates, setRates] = useState<CurrencyRate[]>([]);
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const cancelledRef = useRef(false);
+const INITIAL_STATE: CurrencyRatesState = {
+  rates: [],
+  rateDate: null,
+  isLoading: true,
+  hasError: false,
+  missingCodes: [],
+};
 
-  const load = useCallback(async () => {
-    try {
-      const data: LatestRatesResponse = await fetchLatestRates('USD');
-      const rubRate = data.rates.RUB;
+export function toRubRates(
+  codes: readonly string[],
+  unitsPerRub: Record<string, number>
+): { rates: CurrencyRate[]; missingCodes: string[] } {
+  const rates: CurrencyRate[] = [];
+  const missingCodes: string[] = [];
 
-      if (!rubRate) {
-        throw new Error('RUB rate not available');
-      }
+  for (const code of codes) {
+    const value = unitsPerRub[code];
 
-      const list: CurrencyRate[] = TARGET_CURRENCIES.filter(
-        (code) => code === 'USD' || data.rates[code]
-      ).map((code) => ({
-        code,
-        rate: code === 'USD' ? rubRate : rubRate / data.rates[code],
-      }));
-
-      if (!cancelledRef.current) {
-        setRates(list);
-        setUpdatedAt(data.date);
-        setError(null);
-      }
-    } catch (err) {
-      if (!cancelledRef.current) {
-        setError(`The courses could not be loaded: ${err}`);
-      }
-    } finally {
-      if (!cancelledRef.current) {
-        setIsLoading(false);
-      }
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+      rates.push({ code, rate: 1 / value });
+    } else {
+      missingCodes.push(code);
     }
-  }, []);
+  }
+
+  return { rates, missingCodes };
+}
+
+export function useCurrencyRates(
+  currencies: readonly string[] = DEFAULT_CURRENCIES
+): CurrencyRatesState {
+  const codesKey = currencies.join(',');
+  const [state, setState] = useState<CurrencyRatesState>(INITIAL_STATE);
 
   useEffect(() => {
-    cancelledRef.current = false;
-    load();
-    const intervalId = setInterval(load, UPDATE_INTERVAL);
+    const codes = codesKey ? codesKey.split(',') : [];
+
+    if (codes.length === 0) {
+      setState({ ...INITIAL_STATE, isLoading: false });
+      return;
+    }
+
+    const controller = new AbortController();
+    let timerId: number | undefined;
+
+    setState(INITIAL_STATE);
+
+    const load = async (): Promise<void> => {
+      setState((prev) => ({ ...prev, isLoading: prev.rates.length === 0 }));
+
+      try {
+        const data = await fetchLatestRates(
+          codes,
+          BASE_CURRENCY,
+          controller.signal
+        );
+        const { rates, missingCodes } = toRubRates(codes, data.rates);
+
+        if (rates.length === 0) {
+          throw new Error('No requested currencies in response');
+        }
+
+        setState({
+          rates,
+          rateDate: data.date,
+          isLoading: false,
+          hasError: false,
+          missingCodes,
+        });
+      } catch (error) {
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        console.error('[currency-rates]', error);
+        setState((prev) => ({ ...prev, isLoading: false, hasError: true }));
+      } finally {
+        if (!controller.signal.aborted) {
+          timerId = window.setTimeout(() => void load(), UPDATE_INTERVAL);
+        }
+      }
+    };
+
+    void load();
 
     return () => {
-      cancelledRef.current = true;
-      clearInterval(intervalId);
+      controller.abort();
+      window.clearTimeout(timerId);
     };
-  }, [load]);
+  }, [codesKey]);
 
-  return { rates, updatedAt, isLoading, error };
+  return state;
 }

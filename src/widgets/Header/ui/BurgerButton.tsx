@@ -1,16 +1,22 @@
 import './BurgerButton.scss';
 
 interface BurgerButtonProps {
+  className?: string;
   isOpen: boolean;
   onClick: () => void;
   controls: string;
 }
 
-export function BurgerButton({ isOpen, onClick, controls }: BurgerButtonProps) {
+export function BurgerButton({
+  className,
+  isOpen,
+  onClick,
+  controls,
+}: BurgerButtonProps) {
   return (
     <button
       type="button"
-      className={`burger ${isOpen ? 'burger--open' : ''}`}
+      className={`${className} burger ${isOpen ? 'burger--open' : ''}`}
       onClick={onClick}
       aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
       aria-expanded={isOpen}

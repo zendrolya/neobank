@@ -2,7 +2,6 @@
 @use '@/shared/styles/mixins' as *;
 
 .header-nav {
-  display: block;
   padding: 6px 0;
 
   @include media-tablet {
