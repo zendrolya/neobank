@@ -1,15 +1,6 @@
 @use '@/shared/styles/variables' as *;
 @use '@/shared/styles/mixins' as *;
 
-@keyframes currency-skeleton {
-  0% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0 50%;
-  }
-}
-
 .currency {
   display: flex;
   flex-direction: column;
@@ -161,36 +152,6 @@
     &:focus-visible {
       outline: 2px solid $text-black;
       outline-offset: 2px;
-    }
-  }
-
-  &__item--skeleton {
-    pointer-events: none;
-  }
-
-  &__skeleton {
-    display: inline-block;
-    height: 1em;
-    border-radius: 4px;
-    background: linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.06) 25%,
-      rgba(0, 0, 0, 0.12) 37%,
-      rgba(0, 0, 0, 0.06) 63%
-    );
-    background-size: 400% 100%;
-    animation: currency-skeleton 1.4s ease infinite;
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
-
-    &--code {
-      width: 3.5em;
-    }
-
-    &--value {
-      width: 4.5em;
     }
   }
 }

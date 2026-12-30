@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Loader } from '@/shared/ui/Loader';
 import bankIcon from '@/shared/assets/icons/bank.svg';
 import {
   DEFAULT_CURRENCIES,
@@ -17,23 +18,6 @@ const updateTimeFormatter = new Intl.DateTimeFormat('ru-RU', {
   month: '2-digit',
   year: 'numeric',
 });
-
-function RatesSkeleton() {
-  return (
-    <ul
-      className="currency__list"
-      aria-busy="true"
-      aria-label="Loading currency rates"
-    >
-      {DEFAULT_CURRENCIES.map((code) => (
-        <li key={code} className="currency__item">
-          <span className="currency__skeleton currency__skeleton--code" />
-          <span className="currency__skeleton currency__skeleton--value" />
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function CurrencyRates() {
   const { rates, rateDate, isLoading, hasError, missingCodes } =
@@ -62,7 +46,7 @@ export function CurrencyRates() {
         <div className="currency__content">
           <h4 className="currency__subtitle">Currency</h4>
 
-          {isLoading && <RatesSkeleton />}
+          {isLoading && <Loader label="Загрузка курсов валют…" />}
 
           {!isLoading && !hasRates && hasError && (
             <p className="currency__error" role="alert">

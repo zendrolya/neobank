@@ -1,0 +1,125 @@
+@use '@/shared/styles/variables' as *;
+@use '@/shared/styles/mixins' as *;
+
+.news {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48.23px;
+
+  &__title {
+    text-align: center;
+    color: $text-black;
+    font-weight: 500;
+    font-size: $fs-xxl;
+    line-height: 50px;
+
+    @include media-tablet {
+      font-size: $fs-xl;
+    }
+
+    @include media-mobile {
+      font-size: $fs-l;
+    }
+  }
+
+  &__subtitle {
+    margin-top: 8px;
+    text-align: center;
+    color: $neutral-700;
+    font-weight: 500;
+    font-size: $fs-m;
+    line-height: 50px;
+  }
+
+  &__error {
+    color: $error;
+    font-size: $fs-m;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  &__slider {
+    width: 100%;
+    max-width: 1300px;
+    margin-top: 46px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  &__viewport {
+    overflow: hidden;
+  }
+
+  &__track {
+    display: flex;
+    gap: 80px;
+    list-style: none;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @include media-mobile {
+      gap: 16px;
+    }
+  }
+
+  &__slide {
+    flex: 0 0 320px;
+    width: 320px;
+    height: 448px;
+    min-width: 0;
+
+    @include media-mobile {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    justify-content: end;
+    gap: 20px;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid $color-button;
+    border-radius: $radius-pill;
+    background: $color-button;
+    color: $text-white;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: $color-button-hover;
+      border-color: $color-button-hover;
+      color: $text-white;
+      transform: scale(1.05);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-button;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      background: $text-white;
+      border-color: $color-button;
+      color: $color-button-disabled;
+      cursor: not-allowed;
+    }
+  }
+}
