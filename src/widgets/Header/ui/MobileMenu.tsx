@@ -1,19 +1,16 @@
 import { Link } from 'react-router-dom';
-import { Button } from '@/shared/ui/Button';
 import { useEffect } from 'react';
+import { Button } from '@/shared/ui/Button';
 import { headerLinks } from '../model/headerLinks';
 import './MobileMenu.scss';
 
 interface MobileMenuProps {
   id: string;
-  isOpen: boolean;
   onClose: () => void;
 }
 
-export function MobileMenu({ id, isOpen, onClose }: MobileMenuProps) {
+export function MobileMenu({ id, onClose }: MobileMenuProps) {
   useEffect(() => {
-    if (!isOpen) return;
-
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -25,9 +22,7 @@ export function MobileMenu({ id, isOpen, onClose }: MobileMenuProps) {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
     };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  }, [onClose]);
 
   return (
     <div

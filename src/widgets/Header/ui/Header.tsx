@@ -1,5 +1,6 @@
-import { Button } from '@/shared/ui/Button';
 import { Link } from 'react-router-dom';
+import { useId } from 'react';
+import { Button } from '@/shared/ui/Button';
 import { useMobileMenu } from '../model/useMobileMenu';
 import { BurgerButton } from './BurgerButton';
 import { MobileMenu } from './MobileMenu';
@@ -8,7 +9,7 @@ import './Header.scss';
 
 export function Header() {
   const { isOpen, toggle, close } = useMobileMenu();
-  const menuId = 'mobile-menu';
+  const menuId = useId();
 
   return (
     <header className="header">
@@ -22,11 +23,14 @@ export function Header() {
         Online Bank
       </Button>
 
-      <span className="header__burger">
-        <BurgerButton isOpen={isOpen} onClick={toggle} controls={menuId} />
-      </span>
+      <BurgerButton
+        className="header__burger"
+        isOpen={isOpen}
+        onClick={toggle}
+        controls={menuId}
+      />
 
-      <MobileMenu id={menuId} isOpen={isOpen} onClose={close} />
+      {isOpen && <MobileMenu id={menuId} onClose={close} />}
     </header>
   );
 }

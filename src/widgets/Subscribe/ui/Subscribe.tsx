@@ -7,6 +7,7 @@ import './Subscribe.scss';
 
 export function Subscribe() {
   const [email, setEmail] = useState('');
+  const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -14,11 +15,12 @@ export function Subscribe() {
     if (isSubmitting) return;
 
     setIsSubmitting(true);
+    setError(null);
     try {
       await subscribeEmail(email);
       setEmail('');
-    } catch (err) {
-      console.error('Subscribe failed:', err);
+    } catch {
+      setError('Could not subscribe. Please try again later.');
     } finally {
       setIsSubmitting(false);
     }
@@ -27,9 +29,11 @@ export function Subscribe() {
   return (
     <section className="subscribe" aria-labelledby="subscribe-title">
       <p className="subscribe__eyebrow">Support</p>
-      <h3 className="subscribe__title">Subscribe Newsletter &amp; get</h3>
-      <h4 className="subscribe__subtitle">Bank News</h4>
-      <form className="subscribe__form" onSubmit={handleSubmit} noValidate>
+      <h3 className="subscribe__title" id="subscribe-title">
+        Subscribe Newsletter &amp; get
+      </h3>
+      <p className="subscribe__subtitle">Bank News</p>
+      <form className="subscribe__form" onSubmit={handleSubmit}>
         <div className="subscribe__field">
           <img
             src={emailIcon}
@@ -69,6 +73,12 @@ export function Subscribe() {
           Subscribe
         </Button>
       </form>
+
+      {error && (
+        <p className="subscribe__error" role="alert">
+          {error}
+        </p>
+      )}
     </section>
   );
 }

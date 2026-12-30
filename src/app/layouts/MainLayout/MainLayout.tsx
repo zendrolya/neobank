@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
-import { Header } from '@/widgets/Header';
-import { Footer } from '@/widgets/Footer';
+import { Header } from '@/widgets/header';
+import { Footer } from '@/widgets/footer';
 import './MainLayout.scss';
 
 export function MainLayout() {
@@ -8,7 +8,9 @@ export function MainLayout() {
     <div className="main-layout">
       <div className="main-layout__wrapper">
         <Header />
-        <Outlet />
+        <main className="main-layout__content">
+          <Outlet />
+        </main>
       </div>
       <Footer />
     </div>

@@ -4,14 +4,20 @@ export interface LatestRatesResponse {
   success: boolean;
   base: string;
   date: string; // YYYY-MM-DD
-  rates: Record<string, number>;
+  rates: Record<string, number>; // Сколько ед. валюты в 1 base
 }
 
 export async function fetchLatestRates(
-  base = 'USD'
+  currencies: readonly string[],
+  base: string,
+  signal?: AbortSignal
 ): Promise<LatestRatesResponse> {
   const { data } = await rateApi.get<LatestRatesResponse>('/latest', {
-    params: { base },
+    params: {
+      base,
+      symbols: currencies.join(','),
+    },
+    signal,
   });
 
   if (!data.success) {

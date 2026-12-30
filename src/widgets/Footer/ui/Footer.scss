@@ -8,12 +8,12 @@
     linear-gradient(0deg, rgba(178, 178, 178, 0.2), rgba(178, 178, 178, 0.2)),
     #f4f4f4;
 
-  @include media-tablet {
-    padding: 48px 107px 46px;
+  @include media-desktop {
+    padding: 48px 108px 46px;
   }
 
-  @include media-mobile {
-    padding: 48px 20px 46px;
+  @include media-tablet {
+    padding: 24px 53px 23px;
   }
 
   &__wrapper {
@@ -93,5 +93,12 @@
     font-weight: 500;
     line-height: 147%;
     letter-spacing: 0.02em;
+  }
+
+  &__number,
+  &__email {
+    &:hover {
+      color: $text-link-hover;
+    }
   }
 }
